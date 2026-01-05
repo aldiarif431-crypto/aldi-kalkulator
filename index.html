@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Minimalis</title>
+    <style>
+        /* --- CSS: Bagian Desain --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #e0e5ec; /* Warna Neumorphism */
+        }
+
+        .calculator {
+            width: 320px;
+            background: #e0e5ec;
+            padding: 25px;
+            border-radius: 30px;
+            box-shadow: 20px 20px 60px #bec3c9, -20px -20px 60px #ffffff;
+        }
+
+        #display {
+            width: 100%;
+            height: 60px;
+            font-size: 28px;
+            text-align: right;
+            border: none;
+            outline: none;
+            background: #e0e5ec;
+            color: #444;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: inset 6px 6px 12px #bec3c9, inset -6px -6px 12px #ffffff;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        button {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            outline: none;
+            font-size: 18px;
+            font-weight: bold;
+            color: #555;
+            background: #e0e5ec;
+            box-shadow: 6px 6px 12px #bec3c9, -6px -6px 12px #ffffff;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:active {
+            box-shadow: inset 4px 4px 8px #bec3c9, inset -4px -4px 8px #ffffff;
+            transform: scale(0.95);
+        }
+
+        .operator {
+            color: #ff9f0a;
+        }
+
+        .clear {
+            color: #ff3b30;
+        }
+
+        .equal {
+            background: #ff9f0a;
+            color: white;
+            box-shadow: 4px 4px 10px rgba(255, 159, 10, 0.4);
+        }
+
+        .equal:active {
+            box-shadow: inset 4px 4px 8px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <input type="text" id="display" readonly placeholder="0">
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button onclick="deleteLast()">DEL</button>
+            <button class="operator" onclick="appendToDisplay('/')">÷</button>
+            <button class="operator" onclick="appendToDisplay('*')">×</button>
+            
+            <button onclick="appendToDisplay('7')">7</button>
+            <button onclick="appendToDisplay('8')">8</button>
+            <button onclick="appendToDisplay('9')">9</button>
+            <button class="operator" onclick="appendToDisplay('-')">-</button>
+            
+            <button onclick="appendToDisplay('4')">4</button>
+            <button onclick="appendToDisplay('5')">5</button>
+            <button onclick="appendToDisplay('6')">6</button>
+            <button class="operator" onclick="appendToDisplay('+')">+</button>
+            
+            <button onclick="appendToDisplay('1')">1</button>
+            <button onclick="appendToDisplay('2')">2</button>
+            <button onclick="appendToDisplay('3')">3</button>
+            <button class="equal" onclick="calculate()">=</button>
+            
+            <button onclick="appendToDisplay('0')" style="grid-column: span 2; width: 115px; border-radius: 30px;">0</button>
+            <button onclick="appendToDisplay('.')">.</button>
+        </div>
+    </div>
+
+    <script>
+        /* --- JavaScript: Bagian Logika --- */
+        const display = document.getElementById('display');
+
+        function appendToDisplay(input) {
+            // Mencegah input ganda untuk titik desimal
+            if (input === '.' && display.value.includes('.')) return;
+            display.value += input;
+        }
+
+        function clearDisplay() {
+            display.value = "";
+        }
+
+        function deleteLast() {
+            display.value = display.value.slice(0, -1);
+        }
+
+        function calculate() {
+            try {
+                // Menggunakan Function() sebagai alternatif eval() yang lebih aman
+                display.value = new Function('return ' + display.value)();
+            } catch (error) {
+                display.value = "Error";
+                setTimeout(clearDisplay, 1500); // Reset otomatis jika error
+            }
+        }
+    </script>
+</body>
+</html>
